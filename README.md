@@ -2,6 +2,9 @@
 
 A drop-in `<SelviaAvatar />` component: a live, realistic 3D avatar that talks with your visitors by voice, and knows which page they're on.
 
+<!-- Demo GIF or screenshot goes here, for example: ![A Selvia AI avatar talking with a visitor](docs/demo.gif) -->
+<!-- 60-second demo video link goes here -->
+
 ## Run it in 30 seconds
 
 You need Node 20.19+ and a free Selvia AI account. The free plan includes 60 minutes a month (up to 5 minutes per call).
@@ -10,14 +13,31 @@ You need Node 20.19+ and a free Selvia AI account. The free plan includes 60 min
 2. Run:
 
 ```bash
-git clone https://github.com/selvia-ai/react-demo.git
-cd react-demo
+git clone https://github.com/selvia-ai/selvia-ai-react-demo.git
+cd selvia-ai-react-demo
 cp .env.example .env        # paste your key into .env
 npm install
 npm run dev
 ```
 
 3. Open the address Vite prints, press **Talk to the avatar** and allow the microphone. Click the pretend menu while you talk: the avatar knows which page you're on.
+
+## Real use cases
+
+- **Website receptionist:** add `<SelviaAvatar />` to your home page to greet visitors and answer questions about your business.
+- **Order status and page context:** call `tell()` with the visitor's order status or the page they're on, so the avatar answers with what they're looking at.
+- **Kiosk:** run the app full screen on a touch screen with a microphone in a shop, clinic or lobby.
+
+## How it fits together
+
+```mermaid
+flowchart LR
+    V["Your React app<br/>SelviaAvatar component"] -- "/api/session, /api/.../context" --> S["Your server routes<br/>(server/selvia.js, holds the API key)"]
+    S -- "/v1/sessions, /context, /stop" --> A["Selvia AI API"]
+    A -- "player_url" --> S
+    S -- "player_url only" --> V
+    A -. "live avatar video and voice, in an iframe" .-> V
+```
 
 ## Use the component
 
@@ -65,12 +85,21 @@ In production, mount `handleSelvia(req, res)` from `server/selvia.js` in your ow
 - One call per avatar at a time by default. A second start answers `409 concurrency_limit` until the first one stops.
 - Anything you `tell` the avatar may be said aloud. Never send secrets or other customers' data.
 
+## Troubleshooting
+
+- **`npm install` or `npm run dev` fails:** check you have Node 20.19 or newer (`node -v`).
+- **Errors when starting a call:** check `.env` has your key copied whole, with the **read** and **sessions** permissions, then restart `npm run dev`.
+- **The avatar can't hear you:** allow the microphone when the browser asks. Browsers only give the microphone to `https://` pages and `localhost`, so serve your site over HTTPS.
+- **`409 concurrency_limit`:** an earlier call with that avatar is still running. End it, or wait for it to end.
+- **The call ends after 5 minutes:** that's the free plan's limit per call.
+
 ## Next steps
 
 - [Selvia AI API docs](https://selviaai.com/docs/api/quickstart): sessions, messages, tools, hooks and render mode.
-- [`js-quickstart`](https://github.com/selvia-ai/js-quickstart): the same idea in plain JavaScript.
-- [`python-quickstart`](https://github.com/selvia-ai/python-quickstart): start calls and add tools from Python.
-- [`mcp-examples`](https://github.com/selvia-ai/mcp-examples): build avatars by chatting with Claude, ChatGPT or Cursor.
+- [`selvia-ai-js-quickstart`](https://github.com/selvia-ai/selvia-ai-js-quickstart): the same idea in plain JavaScript.
+- [`selvia-ai-python-quickstart`](https://github.com/selvia-ai/selvia-ai-python-quickstart): start calls and add tools from Python.
+- [`selvia-ai-mcp-examples`](https://github.com/selvia-ai/selvia-ai-mcp-examples): build avatars by chatting with Claude, ChatGPT or Cursor.
+- [Selvia AI MCP setup docs](https://selviaai.com/docs/api/mcp): connect Claude, ChatGPT or Cursor over MCP. The public read-only server, `https://talk.selviaai.com/mcp/public`, needs no key.
 
 ## License
 
