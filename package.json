@@ -1,0 +1,22 @@
+{
+  "name": "selvia-ai-react-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A reusable React component for a live, talking 3D Selvia AI avatar.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4"
+  },
+  "engines": { "node": ">=20.19" },
+  "keywords": ["selvia-ai", "react", "ai-avatar", "3d-avatar", "voice-ai"],
+  "license": "MIT"
+}
