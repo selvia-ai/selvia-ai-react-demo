@@ -6,7 +6,7 @@ A drop-in `<SelviaAvatar />` component: a live, realistic 3D avatar that talks w
 
 You need Node 20.19+ and a free Selvia AI account. The free plan includes 60 minutes a month (up to 5 minutes per call).
 
-1. In the Selvia AI console, open **API keys** and create a key with the **read** and **sessions** permissions.
+1. Open [API keys in the Selvia AI console](https://console.selviaai.com/dashboard/developers) and create a key with the **read** and **sessions** permissions.
 2. Run:
 
 ```bash
@@ -67,6 +67,7 @@ In production, mount `handleSelvia(req, res)` from `server/selvia.js` in your ow
 
 ## Next steps
 
+- [Selvia AI API docs](https://selviaai.com/docs/api/quickstart): sessions, messages, tools, hooks and render mode.
 - [`js-quickstart`](https://github.com/selvia-ai/js-quickstart): the same idea in plain JavaScript.
 - [`python-quickstart`](https://github.com/selvia-ai/python-quickstart): start calls and add tools from Python.
 - [`mcp-examples`](https://github.com/selvia-ai/mcp-examples): build avatars by chatting with Claude, ChatGPT or Cursor.
